@@ -1,0 +1,10 @@
+{
+  "name": "breeding-scheme-consultant",
+  "version": "0.1.0",
+  "description": "Turns a plant breeder's plain-language description of a Breeding Scheme into a one-page visual overview, with checks on dates, seed supply and numbers",
+  "author": {
+    "name": "Jean-Luc",
+    "url": "https://github.com/jeanlucj"
+  },
+  "repository": "https://github.com/TriticeaeToolbox/breeding-scheme-consultant-plugin"
+}

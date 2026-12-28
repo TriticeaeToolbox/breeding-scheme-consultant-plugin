@@ -1,0 +1,14 @@
+{
+  "name": "breeding-scheme-consultant-draft",
+  "description": "Installs the draft Breeding Scheme Consultant directly from its own repository",
+  "owner": {
+    "name": "The Triticeae Toolbox"
+  },
+  "plugins": [
+    {
+      "name": "breeding-scheme-consultant",
+      "description": "Turns a plain-language description of a Breeding Scheme into a one-page visual overview",
+      "source": "./"
+    }
+  ]
+}
