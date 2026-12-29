@@ -1,6 +1,6 @@
 # Breeding Scheme Consultant
 
-Describe your breeding program in plain words, and Claude draws the whole Breeding Scheme on one page. It shows every step on a calendar, from crosses to the last trial, and points out dates, seed supply or numbers that do not add up. You do not need to write any code.
+Describe your breeding program in plain words, and an AI assistant such as Claude draws the whole Breeding Scheme on one page. It shows every step on a calendar, from crosses to the last trial, and points out dates, seed supply or numbers that do not add up. You do not need to write any code.
 
 > [!WARNING]
 > This is a first draft. Its default numbers, such as seeds per cross and days per generation, are proposals that are still being reviewed. The page lists every default it used, so please check them against your own program.
@@ -13,22 +13,66 @@ Describe your breeding program in plain words, and Claude draws the whole Breedi
 
 This version covers one inbred line scheme at a time, in wheat or oat. It does **not** yet estimate genetic gain or add up costs.
 
-## Install it in the Claude app (no terminal needed)
+## Install it
 
-1. Download [breeding-scheme-consultant.zip](https://github.com/TriticeaeToolbox/breeding-scheme-consultant-plugin/raw/main/breeding-scheme-consultant.zip). Do not unzip it.
-2. In Claude, open **Settings > Capabilities** and check that code execution and file creation is on.
-3. Open **Plugins** in the sidebar, click **Add**, then **Upload plugin**, and choose the file. If your sidebar shows **Customize** instead, go to **Customize > Skills**, click **+**, then **Create skill**, then **Upload a skill**.
+First, download [breeding-scheme-consultant.zip](https://github.com/TriticeaeToolbox/breeding-scheme-consultant-plugin/raw/main/breeding-scheme-consultant.zip). Then follow the steps for the assistant you use. No terminal is needed for these.
 
-If you use Claude through your organization, an administrator may need to allow this. [Claude's help page](https://support.claude.com/en/articles/12512180-use-skills-in-claude) has more detail.
+> [!NOTE]
+> The skill was written for Claude and has not yet been tried in a ChatGPT or Gemini conversation. These menus also change often, so follow the linked help page if yours look different. Steps checked in December 2026.
 
-## Install it in Claude Code (uses a terminal)
+### Claude
+
+1. Open **Settings > Capabilities** and check that code execution and file creation is on.
+2. Open **Plugins** in the sidebar, click **Add**, then **Upload plugin**, and choose the zip file. If your sidebar shows **Customize** instead, go to **Customize > Skills**, click **+**, then **Create skill**, then **Upload a skill**.
+
+If you use Claude through your organization, an administrator may need to allow this. More detail: [Claude's help page](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+### ChatGPT
+
+Uploading a skill on the ChatGPT website needs a Business, Enterprise or Edu account, and your administrator may have to allow it.
+
+1. Open **Plugins** in the sidebar, then the **Skills** tab.
+2. Click **Add** or **Create**, then **Upload from your computer**, and choose the zip file.
+3. Wait for the security check to finish.
+
+On a Plus or Pro account you may not see this. Use the [Codex steps](#codex-openai) below instead. More detail: [ChatGPT's help page](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
+
+### Gemini
+
+You need to be 18 or over, signed in, with **Keep activity** on. Work and school accounts may not have skills yet.
+
+1. Unzip the file. You get a folder called `breeding-scheme-consultant`.
+2. On a computer, open [gemini.google.com](https://gemini.google.com) and go to the **Skills** page.
+3. Click **Create**, then **Upload**, and choose that folder.
+4. Look over the skill, then click **Create**.
+
+More detail: [Gemini's help page](https://support.google.com/gemini/answer/18977944).
+
+## Install it with a terminal
+
+You need Python 3 on your computer for all of these.
+
+### Claude Code
 
 ```
 claude plugin marketplace add TriticeaeToolbox/breeding-scheme-consultant-plugin
 claude plugin install breeding-scheme-consultant@breeding-scheme-consultant-draft
 ```
 
-You also need Python 3 on your computer.
+### Codex (OpenAI)
+
+```
+codex plugin marketplace add TriticeaeToolbox/breeding-scheme-consultant-plugin
+codex plugin add breeding-scheme-consultant@breeding-scheme-consultant-draft
+```
+
+### Gemini CLI
+
+```
+gemini skills install https://github.com/TriticeaeToolbox/breeding-scheme-consultant-plugin.git --path skills/breeding-scheme-consultant
+```
+
+Google has replaced Gemini CLI with Antigravity for free and Google One accounts. For Antigravity, unzip the download and move the `breeding-scheme-consultant` folder into `.gemini/config/skills/` in your home folder. More detail: [Antigravity's skills page](https://antigravity.google/docs/skills).
 
 ## Use it
 
@@ -36,9 +80,14 @@ Start a new chat and describe your program. A rough description is fine. For exa
 
 > We breed spring oat. Each January we make 12 crosses among our 10 best lines in the greenhouse. We grow the hybrids that summer, plant about 300 headrows the next April, and pick the best for yield trials. Can you draw our scheme?
 
-In Claude Code you can also type `/breeding-scheme-consultant:breeding-scheme-consultant`, followed by your description.
+If the assistant does not pick up the skill by itself, choose it by name before your description:
 
-Claude shows you the page and asks a few questions. Answer in your own words, and it redraws the page.
+- **Claude Code:** type `/breeding-scheme-consultant:breeding-scheme-consultant`
+- **ChatGPT:** type `@` and pick the skill
+- **Codex:** type `$` and pick the skill
+- **Gemini:** type `/` and pick the skill
+
+The assistant shows you the page and asks a few questions. Answer in your own words, and it redraws the page.
 
 ## For maintainers
 
