@@ -22,6 +22,8 @@ First, download [breeding-scheme-consultant.zip](https://github.com/TriticeaeToo
 
 ### Claude
 
+Works on free and paid accounts.
+
 1. Open **Settings > Capabilities** and check that code execution and file creation is on.
 2. Open **Plugins** in the sidebar, click **Add**, then **Upload plugin**, and choose the zip file. If your sidebar shows **Customize** instead, go to **Customize > Skills**, click **+**, then **Create skill**, then **Upload a skill**.
 
@@ -35,11 +37,11 @@ Uploading a skill on the ChatGPT website needs a Business, Enterprise or Edu acc
 2. Click **Add** or **Create**, then **Upload from your computer**, and choose the zip file.
 3. Wait for the security check to finish.
 
-On a Plus or Pro account you may not see this. Use the [Codex steps](#codex-openai) below instead. More detail: [ChatGPT's help page](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
+On a Plus or Pro account you may not see this. If so, use the [Codex steps](#codex-openai) below instead. More detail: [ChatGPT's help page](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
 
 ### Gemini
 
-You need to be 18 or over, signed in, with **Keep activity** on. Work and school accounts may not have skills yet.
+Works without a paid plan. You need to be 18 or over, signed in, with **Keep activity** on. Work and school accounts may not have skills yet.
 
 1. Unzip the file. You get a folder called `breeding-scheme-consultant`.
 2. On a computer, open [gemini.google.com](https://gemini.google.com) and go to the **Skills** page.
@@ -54,6 +56,8 @@ You need Python 3 on your computer for all of these.
 
 ### Claude Code
 
+Needs a paid Claude plan (Pro or higher) or a paid Claude Console (API) account.
+
 ```
 claude plugin marketplace add TriticeaeToolbox/breeding-scheme-consultant-plugin
 claude plugin install breeding-scheme-consultant@breeding-scheme-consultant-draft
@@ -61,18 +65,26 @@ claude plugin install breeding-scheme-consultant@breeding-scheme-consultant-draf
 
 ### Codex (OpenAI)
 
+Needs a paid ChatGPT plan (Plus or higher) or a paid OpenAI API key.
+
 ```
 codex plugin marketplace add TriticeaeToolbox/breeding-scheme-consultant-plugin
 codex plugin add breeding-scheme-consultant@breeding-scheme-consultant-draft
 ```
 
-### Gemini CLI
+### Antigravity (Google)
+
+Works with a free Google account, with a weekly limit on use. Antigravity has replaced Gemini CLI for personal accounts, both free and paid.
+
+Unzip the download and move the `breeding-scheme-consultant` folder into `.gemini/config/skills/` in your home folder. More detail: [Antigravity's skills page](https://antigravity.google/docs/skills).
+
+### Gemini CLI (Google)
+
+Only for organizations with a Gemini Code Assist license, or people with a paid Gemini API key. Everyone else should use Antigravity.
 
 ```
 gemini skills install https://github.com/TriticeaeToolbox/breeding-scheme-consultant-plugin.git --path skills/breeding-scheme-consultant
 ```
-
-Google has replaced Gemini CLI with Antigravity for free and Google One accounts. For Antigravity, unzip the download and move the `breeding-scheme-consultant` folder into `.gemini/config/skills/` in your home folder. More detail: [Antigravity's skills page](https://antigravity.google/docs/skills).
 
 ## Use it
 
@@ -85,7 +97,7 @@ If the assistant does not pick up the skill by itself, choose it by name before 
 - **Claude Code:** type `/breeding-scheme-consultant:breeding-scheme-consultant`
 - **ChatGPT:** type `@` and pick the skill
 - **Codex:** type `$` and pick the skill
-- **Gemini:** type `/` and pick the skill
+- **Gemini or Antigravity:** type `/` and pick the skill
 
 The assistant shows you the page and asks a few questions. Answer in your own words, and it redraws the page.
 
